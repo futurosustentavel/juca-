@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>jefinho</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #4a0e26;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 40px;
+      animation: pulse 2s infinite;
+      text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        color: #4a0e26;
+      }
+      50% {
+        transform: scale(1.05);
+        color: #d6336c;
+      }
+    }
+
+    #container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      height: 300px;
+    }
+
+    button {
+      position: absolute;
+      padding: 15px 40px;
+      font-size: 1.5rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(214, 51, 108, 0.4);
+      transition: all 0.3s ease;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+
+    button#sim {
+      left: 40%;
+      top: 120px;
+      background: #d6336c;
+      color: white;
+      box-shadow: 0 6px 12px rgba(214, 51, 108, 0.7);
+    }
+    button#sim:hover {
+      background: #b52a59;
+      box-shadow: 0 8px 20px rgba(181, 42, 89, 0.8);
+      transform: scale(1.1);
+    }
+
+    button#nao {
+      left: 55%;
+      top: 120px;
+      background: #ff6f91;
+      color: white;
+      box-shadow: 0 6px 12px rgba(255, 111, 145, 0.7);
+    }
+    button#nao:hover {
+      background: #e05b7a;
+      box-shadow: 0 8px 20px rgba(224, 91, 122, 0.8);
+      transform: scale(1.1);
+    }
+
+    /* Emoji nos botões */
+    button span.emoji {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1> quer namorar comigo? 💖</h1>
+
+  <div id="container">
+    <button id="sim"><span class="emoji">✅</span> Sim</button>
+    <button id="nao"><span class="emoji">❌</span> Não</button>
+  </div>
+
+  <script>
+    const botaoSim = document.getElementById("sim");
+    const botaoNao = document.getElementById("nao");
+
+    // Quando clicar em "Sim", abre outra página local
+    botaoSim.addEventListener("click", function () {
+      window.location.href = "mariana.html";
+    });
+
+    // Botão "Não" foge do mouse
+    document.addEventListener("mousemove", function (e) {
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
+      const rect = botaoNao.getBoundingClientRect();
+
+      const distancia = Math.hypot(
+        mouseX - (rect.left + rect.width / 2),
+        mouseY - (rect.top + rect.height / 2)
+      );
+
+      if (distancia < 100) {
+        const maxX = window.innerWidth - botaoNao.offsetWidth;
+        const maxY = window.innerHeight - botaoNao.offsetHeight;
+
+        const novoX = Math.random() * maxX;
+        const novoY = Math.random() * maxY;
+
+        botaoNao.style.left = `${novoX}px`;
+        botaoNao.style.top = `${novoY}px`;
+      }
+    });
+  </script>
+</body>
+</html>
